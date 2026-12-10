@@ -19,6 +19,7 @@ import { registerBidder } from "../src/adapters/bidderFactory.js";
 import { BANNER, VIDEO, NATIVE } from "../src/mediaTypes.js";
 import { config } from "../src/config.js";
 import { getStorageManager } from "../src/storageManager.js";
+import { parseDomain } from "../src/refererDetection.js";
 
 /**
  * @typedef {import('../src/adapterManager.js').BidRequest} BidRequest
@@ -357,7 +358,7 @@ function buildSite(bidderRequest) {
 
   return {
     page: bidderRequest.refererInfo?.page || bidderRequest.refererInfo?.topmostLocation || '',
-    domain: bidderRequest.refererInfo?.domain || window.location.hostname,
+    domain: bidderRequest.refererInfo?.domain || parseDomain(bidderRequest.refererInfo?.topmostLocation) || '',
     ref: bidderRequest.refererInfo?.ref || '',
     publisher: {
       id: firstBid?.params?.publisherId || undefined,

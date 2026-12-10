@@ -1,6 +1,7 @@
 import * as utils from '../src/utils.js';
 import { BANNER, NATIVE, VIDEO } from '../src/mediaTypes.js';
 import { registerBidder } from '../src/adapters/bidderFactory.js';
+import { parseDomain } from '../src/refererDetection.js';
 
 const BIDDER = 'exads';
 
@@ -320,8 +321,9 @@ function getEnvParams(bidderRequest) {
   };
 
   // TODO: all of this is already in first party data
-  envParams.domain = window.location.hostname;
-  envParams.page = (bidderRequest?.refererInfo?.page || bidderRequest?.refererInfo?.topmostLocation || '').split(/[?#]/)[0];
+  const pageUrl = bidderRequest?.refererInfo?.page || bidderRequest?.refererInfo?.topmostLocation || '';
+  envParams.domain = parseDomain(pageUrl, { noPort: true }) || '';
+  envParams.page = pageUrl.split(/[?#]/)[0];
   envParams.lang = navigator.language.indexOf('-') > -1
     ? navigator.language.split('-')[0]
     : navigator.language;

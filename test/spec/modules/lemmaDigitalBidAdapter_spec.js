@@ -250,6 +250,13 @@ describe('lemmaDigitalBidAdapter', function () {
         });
       });
 
+      it('Request site.ref comes from bidderRequest.refererInfo.ref', function () {
+        const request = spec.buildRequests(bidRequests, {
+          refererInfo: { page: 'https://video-publisher.example/watch/123', ref: 'https://search.example/' }
+        });
+        expect(JSON.parse(request.data).site.ref).to.equal('https://search.example/');
+      });
+
       it('Set sizes from mediaTypes object', function () {
         const newBannerRequest = utils.deepClone(bidRequests);
         delete newBannerRequest[0].sizes;

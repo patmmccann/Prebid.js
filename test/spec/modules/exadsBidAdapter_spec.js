@@ -206,10 +206,11 @@ describe('exadsBidAdapterTest', function () {
         frameLocation: 'https://frame.example/player/1?ep=4#t=10'
       }, 'https://video-publisher.example/watch/123']
     }).forEach(([t, [refererInfo, expected]]) => {
-      it(`should set site.page to ${t}`, function () {
+      it(`should set site.page and site.domain to ${t}`, function () {
         const requests = spec.buildRequests(bidRequests, { refererInfo });
         const payload = JSON.parse(requests[0].data);
         expect(payload.site.page).to.equal(expected);
+        expect(payload.site.domain).to.equal('video-publisher.example');
       });
     });
   });

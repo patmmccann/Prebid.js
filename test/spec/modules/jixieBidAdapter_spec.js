@@ -254,13 +254,14 @@ describe('jixie Adapter', function () {
         ...bidderRequest_,
         refererInfo: {
           page: null,
-          domain: 'video-publisher.example',
+          domain: null,
           topmostLocation: 'https://video-publisher.example/watch/123',
           frameLocation: 'https://frame.example/player/1?ep=4'
         }
       });
       const payload = JSON.parse(request.data);
       expect(payload).to.have.property('pageurl', 'https://video-publisher.example/watch/123');
+      expect(payload).to.have.property('domain', 'video-publisher.example');
     });
 
     it('should send pageurl and domain from bidderRequest.refererInfo', function () {

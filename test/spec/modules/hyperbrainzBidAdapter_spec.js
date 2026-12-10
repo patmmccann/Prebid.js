@@ -178,7 +178,7 @@ describe('HyperBrainz Bid Adapter', function () {
       const request = spec.buildRequests(bids, bidderRequestFor(bids, {
         refererInfo: {
           page: null,
-          domain: 'example.com',
+          domain: null,
           ref: null,
           topmostLocation: 'https://example.com/article',
           frameLocation: 'https://frame.example/player/1?ep=4'
@@ -186,6 +186,7 @@ describe('HyperBrainz Bid Adapter', function () {
       }))[0];
       const data = JSON.parse(request.data);
       expect(data.site.page).to.equal('https://example.com/article');
+      expect(data.site.domain).to.equal('example.com');
       expect(data.site.ref).to.equal('');
     });
 

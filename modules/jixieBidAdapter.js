@@ -4,7 +4,7 @@ import { registerBidder } from '../src/adapters/bidderFactory.js';
 import { getStorageManager } from '../src/storageManager.js';
 import { BANNER, VIDEO } from '../src/mediaTypes.js';
 import { ajax } from '../src/ajax.js';
-import { getRefererInfo } from '../src/refererDetection.js';
+import { parseDomain } from '../src/refererDetection.js';
 import { Renderer } from '../src/Renderer.js';
 import { getDNT } from '../libraries/dnt/index.js';
 
@@ -150,7 +150,7 @@ function getMiscDims_(bidderRequest) {
   try {
     const refererInfo_ = bidderRequest?.refererInfo;
     ret.pageurl = refererInfo_?.page || refererInfo_?.topmostLocation || '';
-    ret.domain = refererInfo_?.domain || window.location.host;
+    ret.domain = refererInfo_?.domain || parseDomain(refererInfo_?.topmostLocation) || '';
     ret.device = getDevice_();
     const keywords = document.getElementsByTagName('meta')['keywords'];
     if (keywords && keywords.content) {
@@ -163,7 +163,6 @@ function getMiscDims_(bidderRequest) {
 // easier for replacement in the unit test
 export const internal = {
   getDevice: getDevice_,
-  getRefererInfo: getRefererInfo,
   ajax: ajax,
   getMiscDims: getMiscDims_
 };
